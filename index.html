@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أثر</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="noticePanel" class="np" hidden><div class="np-box"><div class="np-h"><b>الإشعارات</b><button onclick="closeNotices()" aria-label="إغلاق">✕</button></div><div id="noticeList"></div></div></div>
+
+
+<header>
+  <div class="hleft">
+    <img class="hdr-proj" src="images/logo-transparent.png" alt="أثر">
+    <button class="menu-btn" onclick="openDrawer()" aria-label="القائمة"><i></i><i></i><i></i></button>
+    <button class="bell-btn" id="bellBtn" onclick="openNotices()" aria-label="الإشعارات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span>الإشعارات</span><span id="bellN" class="bell-n" hidden></span></button>
+  </div>
+  <div class="hright">
+    <img class="ministry" src="images/ministry-logo.png" alt="وزارة التربية والتعليم">
+    
+  </div>
+</header>
+<div class="ovr-bar" id="ovrBar" aria-hidden="true"><img src="images/ministry-logo.png" alt="وزارة التربية والتعليم"><img src="images/logo-transparent.png" alt="أثر"></div>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer">
+  <button class="x" onclick="closeDrawer()" aria-label="إغلاق">×</button>
+  <a href="#الأقسام" onclick="closeDrawer()">الأقسام</a>
+  <a onclick="closeDrawer();openInfo('من نكون ؟',ABOUT)">من نكون ؟</a>
+  <a onclick="closeDrawer();openInfo('الخصوصية والاستخدام',PRIVACY)">الخصوصية والاستخدام</a>
+  <a onclick="closeDrawer();openInfo('كيف تستخدم الأداة','الأداة تساعدك على توثيق عملك الإرشادي بسهولة. اختر الاستمارة من تبويب «الاستمارات»، وعبّئ حقولها، وشاهد المعاينة قبل الحفظ. احفظ السجل في دفتر السجلات، ثم اطبع الاستمارة أو صدّر جدول السجلات. كل بياناتك تُحفظ على جهازك فقط.')">كيف تستخدم الأداة</a>
+  <a onclick="closeDrawer();openJob()">الوصف الوظيفي للمرشد الاجتماعي</a>
+  <a href="mailto:f.a.rabea@moe.bh" onclick="closeDrawer()">تواصل معنا<small style="display:block;color:var(--gold);font-size:15px;margin-top:4px;direction:ltr;text-align:right">f.a.rabea@moe.bh</small></a>
+</aside>
+
+<div class="hero">
+  <div class="hero-top"><img class="hero-logo" src="images/hero-transparent.png" alt="أثر"><div class="hero-acts"><button class="hero-btn" onclick="openCalendar()">التقويم الوزاري</button><button class="hero-btn" onclick="openJob()">الوصف الوظيفي</button><button class="hero-btn" onclick="openInfo('التعليمات العامة','- وثّق الحالة في يومها قدر الإمكان.\n- راجع المعاينة قبل الطباعة، وتأكد من الشواهد ووصفها.\n- عند حفظ الاستمارة، تأكد من إدخال الرقم الشخصي ليُولَّد الرمز تلقائياً.')">التعليمات العامة</button><button class="hero-btn" onclick="openInfo('الأسئلة الشائعة','هل بياناتي تُرسل إلى جهة أخرى؟\nلا، تُحفظ السجلات في متصفحك على جهازك فقط.\n\nهل أفقد السجلات إن مسحت ملفات المتصفح؟\nنعم، لذلك صدّر نسخة احتياطية من الإعدادات بين فترة وأخرى.\n\nلماذا لا تظهر بعض الاستمارات؟\nافتح «تعديل الاختيارات» من تبويب الاستمارات وفعّلها.')">الأسئلة الشائعة</button><button class="hero-btn" onclick="openSettings()">الإعدادات</button></div></div><p class="hero-sub">توثيق · تنظيم · متابعة</p><p class="hero-date" id="heroDate"></p><p class="hero-upd" id="heroUpd"></p>
+
+  
+</div>
+
+<div class="clock-row"><div class="clock" id="clock"></div></div>
+<div class="greet" id="greet"></div>
+<section class="fx-wrap" aria-label="ماذا تقدم الأداة"><div class="fx-hero"><div class="ph" aria-hidden="true"><div class="ph-scr"><img class="ph-logo" src="images/hero-transparent.png" alt=""><div class="ph-clock">الجمعة · ١١ ديسمبر <span class="ph-bell">٣</span></div><div class="ph-cards"><div class="ph-c c1"><i></i><b>الاستمارات</b></div><div class="ph-c c2"><i></i><b>ملف الطالب</b></div><div class="ph-c c3"><i></i><b>سجلاتي</b></div><div class="ph-c c4"><i></i><b>أدائي</b></div></div><div class="ph-bar"><span></span><span></span><span class="ph-mid"></span><span></span><span></span></div></div></div><div class="fx-top"><p class="fx-kick">ماذا تقدم الأداة؟</p><h3 class="fx-h">توثيق منظم… في متناول يدك</h3><p class="fx-sub">كل ما تحتاجه لتوثيق عملك الإرشادي في مكان واحد، بخطوات بسيطة.</p><div class="fx-chips"><span class="fx-chip">مجانية بلا تسجيل</span><span class="fx-chip">بياناتك على جهازك</span><span class="fx-chip">نسخ احتياطي بضغطة</span><span class="fx-chip">إشعارات التحديث</span></div></div></div></section>
+<div class="welcome" id="welcome"></div>
+
+<section class="howto" aria-label="ابدأ بسرعة">
+  <div class="howto-head"><span class="howto-ic">✦</span><div><h3>ابدأ في ثلاث خطوات</h3><p>توثيق سريع ومنظم لعملك الإرشادي</p></div></div>
+  <div class="howto-steps">
+    <div class="hs hs1"><span class="hs-n">1</span><b>اختر الاستمارة</b><small>من الأقسام أدناه أو تبويب الاستمارات</small></div>
+    <div class="hs hs2"><span class="hs-n">2</span><b>عبّئ وراجع المعاينة</b><small>ثم احفظ السجل ليُولَّد الرمز</small></div>
+    <div class="hs hs3"><span class="hs-n">3</span><b>اطبع أو صدّر</b><small>من تبويب سجلاتي في أي وقت</small></div>
+  </div>
+</section>
+
+
+<div class="points-search file-block">
+  <div class="file-head"><div><h3>ملف الطالب</h3><p>ابحث برمز الطالب لعرض كل سجلاته</p></div><button class="b" onclick="openInfo('ملف الطالب','ما هي: ملف يجمع كل سجلات الطالب تحت رمزه.\nكيف تستخدمها: اكتب رمز الطالب في الخانة مثل 2026-0001، فتظهر جميع السجلات المحفوظة له، واضغط «عرض» لفتح أي سجل.')">دليل الاستخدام</button></div>
+  <div class="srch-wrap">
+  <div class="srch-row"><button class="jd-btn" onclick="openJob()" aria-label="الوصف الوظيفي"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>الوصف الوظيفي</button><div class="search-outer">
+    <div class="search-inner">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="text" autocomplete="off" placeholder="ابحث برمز الطالب مثل 2026-0001" oninput="onSearch(this.value)">
+    </div>
+    <div class="sug" id="sug"></div>
+  </div>
+  </div>
+  <p class="empty" id="empty">لا توجد نتائج مطابقة، جرّب كلمة أخرى.</p>
+  <div id="codeRes" style="display:none;max-width:560px;margin:0 auto"></div>
+  </div>
+  
+</div>
+
+<section id="الأقسام" class="search-section">
+  <div class="grid">
+    <div class="card cta-card" onclick="openEventForm()" role="button" tabindex="0"><div class="ico" style="--c:#163740"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9 14h6"/></svg></div><h3>وثّق استمارة الآن +</h3><p>ابدأ توثيق فعالياتك وبرامجك من هنا.</p></div>
+    <div class="card nav-card" data-go="rec"><div class="ico" style="--c:#234f5b"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><h3>سجلاتي</h3><p>كل توثيقاتك في مكان واحد مع بحث وتصدير.</p></div>
+    <div class="card nav-card" data-go="perf"><div class="ico" style="--c:#b8955a"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-7M22 20H2"/></svg></div><h3>أدائي</h3><p>إحصاءات شهرية لعدد التوثيقات وأكثر الاستمارات استخداماً.</p></div>
+    <div class="card" data-t="استمارات العمل الإرشادي" data-d="ما هي: استمارات جاهزة للتعبئة والاعتماد داخل المدرسة.&#10;كيف تستخدمها: من تبويب «الاستمارات» داخل «وثّق +»، اختر الاستمارة وعبّئ حقولها من الجهة اليمنى وشاهد المعاينة في الجهة اليسرى. اضغط «حفظ في السجلات» لحفظها في دفتر السجلات، أو «طباعة A4» لتنزيل ملف الطباعة." onclick="openInfo(this.dataset.t,this.dataset.d)">
+      <div class="ico" style="--c:#234f5b"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 12l2 2 4-4"/><path d="M9 7h6M9 17h6"/></svg></div><div class="num">01</div>
+      <h3>استمارات العمل الإرشادي</h3><div class="hc-cnt" id="hc1"></div>
+      <p>استمارات جاهزة للتعبئة والاعتماد داخل المدرسة.</p>
+    </div>
+    
+<div class="site-credit" onclick="openInfo('الخصوصية والاستخدام',PRIVACY)"><div class="sc-by"><span>إعداد:</span> <b>أ. فتحي ربيع</b></div><div class="sc-note">أخصائي جودة حياة · مدرسة مدينة حمد الإعدادية للبنين · حقوق الاستخدام مبذولة للمرشدين</div><div class="sc-mail" onclick="event.stopPropagation()">للملاحظات والمقترحات تواصل معنا: <a href="mailto:f.a.rabea@moe.bh">f.a.rabea@moe.bh</a></div></div>
+</section>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeInfo()">
+  <div class="panel">
+    <button class="close" onclick="closeInfo()" aria-label="إغلاق">×</button>
+    <h3 id="mt"></h3>
+    <p id="md"></p>
+    <button class="btn solid" onclick="closeInfo()">إغلاق</button>
+  </div>
+</div>
+
+<div class="modal" id="instModal" style="z-index:95" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="panel">
+    <button class="close" onclick="document.getElementById('instModal').classList.remove('open')" aria-label="إغلاق">×</button>
+    <h3>تثبيت أثر</h3>
+    <ol style="padding-inline-start:22px;font-size:16px;line-height:2.1;color:#1d2b2f;margin:6px 0 14px">
+      <li>افتح الرابط في متصفح Safari.</li>
+      <li>اضغط زر المشاركة (مربع يخرج منه سهم).</li>
+      <li>اختر «إضافة إلى الشاشة الرئيسية» ثم اضغط «إضافة».</li>
+    </ol>
+    <p>إن كان البرنامج مثبّتاً من قبل فستجد أيقونته على الشاشة الرئيسية.</p>
+    <button class="btn solid" style="background:#234f5b;border-color:#234f5b" onclick="document.getElementById('instModal').classList.remove('open')">حسناً</button>
+  </div>
+</div>
+
+<div class="settings" id="settings">
+  <div class="s-head">
+    <button class="s-circ" onclick="closeSettings()"><i><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></i>تراجع</button>
+    <button class="s-circ" onclick="closeSettings()"><i><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></i>الرئيسية</button>
+    <button class="s-circ" onclick="goTo('tabsBar')"><i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></i>التبويبات</button>
+  </div>
+
+  <div class="s-wrap">
+
+    <div class="s-card sv-menu-intro">
+      <div class="s-h"><h3>دليل تبويب الإعدادات</h3><small>شرح عام وأهم الأزرار</small></div>
+      <p class="s-note">كل بطاقة في هذه الصفحة تفتح قسماً من الإعدادات. عدّل الحقول التي تريدها داخل القسم، ثم اضغط «حفظ التغييرات» في أسفل الصفحة. المعاينة تتحدث أثناء التعديل.</p>
+      <p class="s-note"><b>أزرار تستحق الزيارة:</b></p>
+      <ul class="s-list">
+        <li><b>المدرسة:</b> تأكد من اسم المدرسة وأدخل العنوان، وارفع شعار المدرسة من قسم الشعارات، وراجع المسؤولين الذين يظهرون أسفل الجداول.</li>
+        <li><b>الأمان:</b> فعّل قفل الأداة برمز PIN لإخفاء بيانات الطلبة عن غيرك على هذا الجهاز.</li>
+        <li><b>البيانات:</b> خذ نسخة احتياطية من بياناتك بانتظام، وتذكر أن زر المسح يحذف كل ما هو محفوظ على هذا الجهاز.</li>
+        <li><b>دليل الاستخدام:</b> افتح «التعليمات العامة» للاطلاع على خطوات الأداة.</li>
+        <li><b>حسابي والأداة:</b> احفظ الاسم الذي تُنادى به بزر «حفظ الاسم».</li>
+      </ul>
+    </div>
+
+    <div class="s-card" id="tabsBar">
+      <div class="s-h"><h3>أقسام الإعدادات</h3><small>اختر القسم للانتقال إليه</small></div>
+      <div class="seg" style="grid-template-columns:repeat(3,1fr)"><button class="b" onclick="goTo('sec-school')">المدرسة</button><button class="b" onclick="goTo('sec-logo')">الشعارات</button><button class="b" onclick="goTo('sec-roles')">المسؤولون</button><button class="b" onclick="goTo('sec-backup')">النسخ الاحتياطي</button><button class="b" onclick="goTo('sec-me')">حسابي</button><button class="b" onclick="goTo('sec-print')">الطباعة</button></div>
+    </div>
+
+    <div class="s-card hide" id="side">
+      <div class="s-h"><h3>معاينة التغييرات</h3><small>تتحدث أثناء التعديل قبل الحفظ</small></div>
+      <button class="b sm" id="togBtn" onclick="togglePreview()">عرض المعاينة</button>
+      <div id="preview" style="margin-top:14px"></div>
+    </div>
+
+    <div class="s-card sid" id="sec-school">
+      <div class="s-h"><h3>هوية المدرسة</h3><small>تظهر في ترويسة كل جدول · تُحفظ بزر الحفظ بالأسفل</small></div>
+      <div class="sid-fix">
+        <div class="sid-row"><span>الدولة</span><b>🔒 مملكة البحرين</b><small>KINGDOM OF BAHRAIN</small></div>
+        <div class="sid-row"><span>الوزارة</span><b>🔒 وزارة التربية والتعليم</b><small>Ministry of Education</small></div>
+        <div class="sid-row"><span>القسم</span><b>🔒 مكتب الإرشاد الاجتماعي</b><small>Social Counseling Office</small></div>
+      </div>
+      <label class="sid-f"><span class="lbl">اسم المدرسة بالعربية</span><input data-k="school" placeholder="اكتب اسم المدرسة"></label>
+      <label class="sid-f"><span class="lbl">اسم المدرسة بالإنجليزية</span><input data-k="school_en" dir="ltr" placeholder="School name in English"></label>
+    </div>
+
+    <div class="s-card">
+      <div class="s-h"><h3>تفاصيل المدرسة</h3><small>تُحفظ بزر «حفظ التغييرات» بالأسفل</small></div>
+      <span class="lbl">نوع المدرسة</span>
+      <div class="seg"><button class="b" data-g="male">مدرسة للذكور</button><button class="b" data-g="female">مدرسة للإناث</button></div>
+      <span class="lbl">العنوان</span>
+      <input data-k="address">
+      <p class="s-note">تُحفظ هذه التفاصيل في الصفحة ولا تظهر على الجدول المطبوع.</p>
+    </div>
+
+    <div class="s-card" id="sec-logo">
+      <div class="s-h"><h3>الشعارات</h3><small>وسط ترويسة الجدول · يُحفظ فوراً</small></div>
+      <div class="up">
+        <img id="schoolLogoImg" alt="" style="display:none">
+        <div class="ph" id="logoPh"></div>
+        <span class="s-note" style="display:block;margin:0 0 6px">شعار المدرسة (اختياري)</span>
+        <div class="row">
+          <label class="b dark" style="margin-top:0;cursor:pointer">رفع صورة<input type="file" accept="image/*" onchange="pickLogo(this)" hidden></label>
+          <button class="b" onclick="removeLogo()">إزالة</button>
+        </div>
+      </div>
+      <div class="logo-min">
+        <div class="lkb" style="padding:16px"><img src="images/ministry-logo.png" alt="وزارة التربية والتعليم"><div>🔒 شعار الوزارة</div><div style="font-weight:800;margin-top:6px">ثابت</div></div>
+      </div>
+    </div>
+
+    <div class="s-card" id="sec-roles">
+      <div class="s-h"><h3>المسؤولون</h3><small>يظهرون أسفل كل جدول · تُحفظ بزر الحفظ بالأسفل</small></div>
+      <div class="role">
+        <span class="lbl">المسمى</span>
+        <input data-k="t_officer" readonly>
+        <button class="b" onclick="editTitle('t_officer')">تغيير المسمى</button>
+        <span class="lbl">الاسم</span>
+        <textarea data-k="n_officer" rows="2"></textarea>
+      </div>
+      <div class="role">
+        <span class="lbl">المسمى</span>
+        <input data-k="t_counselors" readonly>
+        <button class="b" onclick="editTitle('t_counselors')">تغيير المسمى</button>
+        <span class="lbl">الاسم</span>
+        <textarea data-k="n_counselors" rows="2"></textarea>
+      </div>
+      <div class="role">
+        <span class="lbl">المسمى</span>
+        <input data-k="t_vice" readonly>
+        <button class="b" onclick="editTitle('t_vice')">تغيير المسمى</button>
+        <span class="lbl">الاسم</span>
+        <textarea data-k="n_vice" rows="2"></textarea>
+      </div>
+      <div class="role">
+        <span class="lbl">المسمى</span>
+        <input data-k="t_principal" readonly>
+        <button class="b" onclick="editTitle('t_principal')">تغيير المسمى</button>
+        <span class="lbl">الاسم</span>
+        <textarea data-k="n_principal" rows="2"></textarea>
+      </div>
+    </div>
+
+    <div class="gsec" style="font-size:14px;font-weight:800;color:#234f5b;margin:18px 4px 2px">عام</div>
+    <div class="s-card">
+      <div class="s-h"><h3>دليل الاستخدام</h3><small>شرح الأداة وخطواتها</small></div>
+      <button class="b" onclick="drawerItem('التعليمات العامة')">التعليمات العامة</button>
+      <button class="b" onclick="drawerItem('من نكون ؟')">من نكون ؟</button>
+    </div>
+    <div class="s-card" id="sec-me">
+      <div class="s-h"><h3>حسابي والأداة</h3><small>الاسم يُحفظ بزره، والباقي فوراً</small></div>
+      <span class="lbl">الاسم الذي تُنادى به</span>
+      <div class="row fld-row"><input data-k="callname" placeholder="مثال: أ. فتحي"><button class="b dark" onclick="saveName()">حفظ الاسم</button></div>
+      <span class="lbl" style="margin-top:18px">حقلا الطالب في الاستمارات</span>
+      <div class="seg"><button class="b" data-sf="1">إظهار</button><button class="b" data-sf="0">إخفاء</button></div>
+      <p class="s-note">عند الإظهار يظهر في الاستمارات حقل اختياري لاسم الطالب ورقمه الشخصي، ويُحفظ على هذا الجهاز فقط.</p>
+    </div>
+
+    <div class="gsec" style="font-size:14px;font-weight:800;color:#234f5b;margin:18px 4px 2px">الأمان والطباعة</div>
+    <div class="s-card">
+      <div class="s-h"><h3>الأمان</h3></div>
+      <span class="lbl">قفل الأداة برمز PIN</span>
+      <p class="s-note" style="margin-top:0">يطلب رمزاً من 4 أرقام عند فتح الأداة لإخفاء بيانات الطلبة عن غيرك على هذا الجهاز. هذا قفل للشاشة فقط، والبيانات تبقى كما هي في المتصفح.</p>
+      <div class="row"><input id="pin" maxlength="4" inputmode="numeric" placeholder="4 أرقام"><button class="b dark" onclick="setPin()">تفعيل القفل</button></div>
+    </div>
+
+    <div class="s-card" id="sec-print">
+      <div class="s-h"><h3>تصميم الطباعة</h3><small>للطباعة فقط · يُحفظ فوراً</small></div>
+      <span class="lbl">القالب</span>
+      <div class="seg">
+        <button class="b" data-t="classic">كلاسيكي</button>
+        <button class="b" data-t="stripe">عصري بشريط ملوّن</button>
+        <button class="b wide" data-t="double">إطار مزدوج</button>
+      </div>
+      <span class="lbl">لون التصميم</span>
+      <div class="sws" id="swatches"></div>
+    </div>
+
+    <div class="s-card">
+      <div class="s-h"><h3>سجل الطباعة</h3></div>
+      <p class="s-note" style="margin-top:0" id="printLog">لا توجد عمليات طباعة بعد.</p>
+    </div>
+
+    <div class="s-card cream">
+      <div class="s-h"><h3>سجل رموز الطلاب</h3></div>
+      <p class="s-note" style="margin-top:0">الرقم الشخصي لا يظهر في الاستمارات. يُولَّد لكل طالب رمز تلقائي مثل 2026-0001، والسجل هنا للمرشد وحده.</p>
+      <div class="row"><input id="pnIn" inputmode="numeric" placeholder="الرقم الشخصي"><button class="b" onclick="addPN()">توليد الرمز</button></div>
+      <p class="s-note" id="codeOut"></p>
+      <div class="row"><input id="pinCheck" maxlength="4" inputmode="numeric" placeholder="الرمز السري"><button class="b dark" onclick="printCodes()">طباعة سجل الرموز</button></div>
+      <div class="row"><label class="b gold" style="cursor:pointer">رفع ملف الطلاب (CSV)<input type="file" accept=".csv,.txt,text/csv" onchange="importStudents(this)" hidden></label></div>
+      <p class="s-note">الملف: الصف، الاسم، ثم الرقم الشخصي اختيارياً في سطر لكل طالب.</p>
+      <div class="row"><input id="acadYear" inputmode="numeric" maxlength="4" placeholder="السنة الدراسية" value="2026"><button class="b" onclick="setYear(document.getElementById('acadYear').value)">حفظ السنة</button></div>
+      <p class="s-note">عدد الطلاب المسجّلين: <b id="codeCount">0</b></p>
+    </div>
+
+    <div class="gsec" style="font-size:14px;font-weight:800;color:#234f5b;margin:18px 4px 2px">البيانات</div>
+    <div class="s-card" id="sec-backup">
+      <div class="s-h"><h3>النسخ الاحتياطي</h3><small>البيانات على هذا الجهاز فقط</small></div>
+      <button class="b gold" onclick="exportBackup()">تصدير نسخة احتياطية</button>
+      <button class="b gold" onclick="csvRecords()">تصدير جدول CSV لـ Google Sheets</button>
+      <label class="b gold" style="cursor:pointer">استيراد نسخة احتياطية<input type="file" accept="application/json" onchange="importBackup(this)" hidden></label>
+    </div>
+
+    <div class="s-card">
+      <div class="s-h"><h3>المزامنة بين الأجهزة</h3><small>مشفّرة من طرف إلى طرف</small></div>
+      <p class="s-note" style="margin-top:0">تُشفَّر البيانات على جهازك قبل إرسالها، ولا يستطيع الخادم قراءتها. تحتاج الموقع الحقيقي.</p>
+      <button class="b gold" onclick="needServer()">تفعيل المزامنة على هذا الجهاز</button>
+      <button class="b gold" onclick="needServer()">ربط جهاز آخر برمز موجود</button>
+    </div>
+
+    <div class="s-card ctr">
+      <p class="s-note" style="margin-top:0">يمسح كل ما حفظته على هذا الجهاز ويعيد اللوحة إلى وضعها الأول.</p>
+      <button class="b ghost" onclick="resetSettings()">إعادة تعيين لوحة التحكم</button>
+    </div>
+
+    <div class="gsec" style="font-size:14px;font-weight:800;color:#234f5b;margin:18px 4px 2px">عن الأداة</div>
+    <div class="s-card" id="inst">
+      <div class="s-h"><h3>تثبيت الأداة</h3><small>أضفها إلى شاشة هاتفك</small></div>
+      <button class="b dark" onclick="document.getElementById('instModal').classList.add('open')">طريقة تثبيت الأداة على الجهاز</button>
+    </div>
+
+</div>
+
+<div class="forms" id="forms">
+  <div class="s-head">
+    <button class="s-circ" onclick="closeForms()"><i><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></i>تراجع</button>
+    <button class="s-circ" onclick="closeForms()"><i><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></i>الرئيسية</button>
+  </div>
+  <div class="s-wrap">
+    <div class="s-card">
+      <div class="s-h"><h3>الاستمارات الافتراضية</h3><small id="formsHint"></small></div>
+      <p class="s-note" style="margin-top:0">أسماء الاستمارات هنا مؤقتة، وستُستبدل باستماراتك عند إرسالها.</p>
+      <div id="formsList" style="display:grid;gap:10px;margin-top:10px"></div>
+      <div id="formsActs" style="display:grid;gap:10px"></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<nav class="bottombar" aria-label="شريط التنقل">
+  <button class="bb-item active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button>
+  <button class="bb-center" onclick="openEventForm()"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9 14h6"/></svg><span>وثّق +</span></button>
+  <button class="bb-item" onclick="openSettings()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>الإعدادات</span></button>
+</nav>
+
+<script src="app.js"></script>
+<script>
+(function(){
+function paint(){try{var now=new Date(),y=now.getFullYear(),mo=now.getMonth(),days=new Date(y,mo+1,0).getDate(),today=now.getDate(),pre=y+'-'+String(mo+1).padStart(2,'0')+'-',on={};
+document.getElementById('heroDate').textContent=now.toLocaleDateString('ar-BH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+(typeof records!=='undefined'&&Array.isArray(records)?records:[]).forEach(function(r){if(r&&r.form!=='events'&&typeof r.date==='string'&&r.date.indexOf(pre)===0)on[parseInt(r.date.slice(8,10),10)]=1});
+var pct=Math.round(Object.keys(on).length/days*100);document.getElementById('heroFill').style.width=pct+'%';document.getElementById('heroPct').textContent=pct+'%'}catch(e){}}
+paint();var _sr=window.saveRecords;if(typeof _sr==='function'){window.saveRecords=function(){var r=_sr.apply(this,arguments);paint();return r}}
+})();
+</script>
+
+</body>
+</html>
